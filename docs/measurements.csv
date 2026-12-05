@@ -1,0 +1,14 @@
+test_id,feature,trial,condition,start_timestamp,end_timestamp,value,unit,target,status,evidence,notes
+ENV-SERIAL-01,F01,12,13 real DHT20 samples; host Serial timestamps,2026-12-05T03:11:04.473+00:00,2026-12-05T03:12:04.473+00:00,5000,ms,5000,PASS,docs/evidence/room-serial-samples.csv,Mean of 12 intervals; min 4998 max 5002 ms. ADC values excluded until rewiring.
+ENV-01,F01,1,Normal sampling,,,,ms,5000,PENDING,,Chưa có phép đo end-to-end hoặc xác nhận vật lý
+AUTO-01,F02,1,PIR to LED,,,,ms,300,PENDING,,Chưa có phép đo end-to-end hoặc xác nhận vật lý
+AUTO-02,F02,1,Last motion to LED off,2026-12-05T03:32:58.335+00:00,2026-12-05T03:33:28.333+00:00,29998,ms,30000,PASS_SINGLE_TRIAL,docs/evidence/room-auto-hold.log,"Host Serial timestamps; one observed trial, not repeated hardware timing study"
+TEL-01,F03,1,Sensor to cloud dashboard,,,,ms,8000,PENDING,,Function verified on real CoreIOT; precise end-to-end latency remains unmeasured
+RPC-01,F04,1,CoreIOT command to ACK,,,,ms,5000,PENDING,,Function verified on real CoreIOT; precise end-to-end latency remains unmeasured
+ALR-01,F05,1,First above-threshold sample to web notification,,,,ms,10000,PENDING,,Function verified on real CoreIOT; precise end-to-end latency remains unmeasured
+WEB-01,F06,1,ESP32 web command to ACK,,,,ms,1000,PENDING,,Chưa có phép đo end-to-end hoặc xác nhận vật lý
+GW-01,F07,22,firmware 1.1.1; Serial closed; no retries,,,105.9,ms,2000,PASS_ACK,docs/evidence/manual-usb-closed-111.json,Mean gateway-to-board ACK; min38.8 max293.9 ms; not physical light latency
+REC-01,F03,1,Node rejoins LAN to gateway online,,,,ms,15000,PENDING,,Chưa có phép đo end-to-end hoặc xác nhận vật lý
+OTA-01,F09,1,CoreIOT download start to actual version observed; one run,2026-12-05T04:13:37.891+00:00,2026-12-05T04:14:17.730+00:00,39839,ms,,OBSERVED_SINGLE_TRIAL,docs/evidence/ai-ota-events.json,Includes 30 s gateway version-check schedule; not cloud-assignment-to-boot latency
+LDR-COVER,F01,2,User explicitly covered LDR,,,1983.5,ADC,,OBSERVED,docs/evidence/ldr-covered.json,"min=1974 max=1993; relative ADC, not lux"
+LDR-OPEN,F01,3,User explicitly uncovered LDR,,,3645.33,ADC,,OBSERVED,docs/evidence/ldr-uncovered.json,"min=3635 max=3658; relative ADC, not lux"

@@ -1,0 +1,32 @@
+{
+  "condition": "uncovered; user explicitly confirmed đã bỏ tay",
+  "samples": [
+    {
+      "time": "2026-12-05T03:30:52.145+00:00",
+      "node": "room",
+      "bootId": 3252888828,
+      "seq": 69,
+      "temperature": 27.6,
+      "humidity": 44.9,
+      "lightRaw": 3658.0
+    },
+    {
+      "time": "2026-12-05T03:30:57.093+00:00",
+      "node": "room",
+      "bootId": 3252888828,
+      "seq": 70,
+      "temperature": 27.6,
+      "humidity": 44.9,
+      "lightRaw": 3643.0
+    },
+    {
+      "time": "2026-12-05T03:31:02.098+00:00",
+      "node": "room",
+      "bootId": 3252888828,
+      "seq": 71,
+      "temperature": 27.6,
+      "humidity": 44.9,
+      "lightRaw": 3635.0
+    }
+  ]
+}

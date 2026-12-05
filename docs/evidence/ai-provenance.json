@@ -1,0 +1,11 @@
+{
+  "source": "gateway/smartroom.db; real YoloUNO DHT20 and LDR",
+  "normalDefinition": "uncovered room condition, chronological train 30 / validation 20 / held-out normal test 9",
+  "anomalyDefinition": "user explicitly confirmed covering LDR; interval 2026-12-05T04:07:20Z to 04:08:20Z",
+  "testAnomalyCount": 9,
+  "limitations": [
+    "single room and contiguous temporal windows",
+    "manual event labels; not calibrated physical anomaly ground truth",
+    "no randomized split or test-set tuning"
+  ]
+}

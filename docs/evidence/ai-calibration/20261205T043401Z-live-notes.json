@@ -1,0 +1,29 @@
+{
+  "note": "Mixed live observations: ADC fell to 1727-1742 then returned above 3800. Physical action during this interval not confirmed; do not label entire interval as uncovered or assign accuracy.",
+  "normalBefore": {
+    "lastSeen": "2026-12-05T04:38:57.793+00:00",
+    "live": true,
+    "sampleSeq": 302,
+    "bootId": 962242726,
+    "lightRaw": 3790,
+    "temperature": 26.6,
+    "humidity": 43.9,
+    "anomaly": false,
+    "anomalyScore": 1.039,
+    "anomalyThreshold": 3.872222222222225,
+    "anomalyModel": "normal-baseline-20261205T043401Z"
+  },
+  "returnedToBaseline": {
+    "lastSeen": "2026-12-05T04:39:25.682+00:00",
+    "live": true,
+    "sampleSeq": 308,
+    "bootId": 962242726,
+    "lightRaw": 3811,
+    "temperature": 26.6,
+    "humidity": 44.3,
+    "anomaly": false,
+    "anomalyScore": 0.711,
+    "anomalyThreshold": 3.872222222222225,
+    "anomalyModel": "normal-baseline-20261205T043401Z"
+  }
+}

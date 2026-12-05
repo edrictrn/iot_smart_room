@@ -1,0 +1,247 @@
+{
+  "condition": "firmware 1.1.1; USB Serial monitor closed; no retries",
+  "records": [
+    {
+      "method": "setMode",
+      "params": "MANUAL",
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 78.7
+      },
+      "hostMs": 90.1
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 63.2
+      },
+      "hostMs": 69.7
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 127.0
+      },
+      "hostMs": 147.9
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 79.5
+      },
+      "hostMs": 86.1
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 85.5
+      },
+      "hostMs": 97.6
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 115.9
+      },
+      "hostMs": 127.0
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 91.8
+      },
+      "hostMs": 104.7
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 48.6
+      },
+      "hostMs": 60.1
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 154.8
+      },
+      "hostMs": 166.5
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 161.0
+      },
+      "hostMs": 169.7
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 74.8
+      },
+      "hostMs": 87.3
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 38.8
+      },
+      "hostMs": 48.3
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 176.5
+      },
+      "hostMs": 183.8
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 109.4
+      },
+      "hostMs": 115.4
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 134.2
+      },
+      "hostMs": 139.0
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 82.7
+      },
+      "hostMs": 90.8
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 132.2
+      },
+      "hostMs": 144.8
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 102.2
+      },
+      "hostMs": 112.0
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 293.9
+      },
+      "hostMs": 315.2
+    },
+    {
+      "method": "setLed",
+      "params": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 62.5
+      },
+      "hostMs": 75.8
+    },
+    {
+      "method": "setLed",
+      "params": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 49.6
+      },
+      "hostMs": 61.0
+    },
+    {
+      "method": "setMode",
+      "params": "AUTO",
+      "result": {
+        "ok": true,
+        "mode": "AUTO",
+        "led": false,
+        "gatewayMs": 66.5
+      },
+      "hostMs": 74.9
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.pio/
+__pycache__/
+.venv/
+*.db*
+firmware/include/config.h
+firmware/platformio_override.ini
+gateway/config.json
+ai/model.json
+
+# Local OS/cache and private calibration runtime
+.DS_Store
+*.pyc
+ai/model.json.tmp
+
+# Generated draft reports; regenerate after group metadata is supplied
+docs/SmartRoom_1YoloUNO_Report_Draft.docx
+docs/SmartRoom_1YoloUNO_Report_Draft.pdf
+
+# Firmware images are distributed separately through OTA
+*.bin

@@ -1,0 +1,4 @@
+2026-12-05T03:17:11.591+00:00 SAMPLE seq=5 sensor=DHT20 valid=1 temp=28.31 humidity=44.68 adc=41
+2026-12-05T03:17:16.594+00:00 SAMPLE seq=6 sensor=DHT20 valid=1 temp=28.30 humidity=44.86 adc=51
+2026-12-05T03:17:21.595+00:00 SAMPLE seq=7 sensor=DHT20 valid=1 temp=28.29 humidity=44.72 adc=37
+2026-12-05T03:17:26.598+00:00 SAMPLE seq=8 sensor=DHT20 valid=1 temp=28.27 humidity=44.72 adc=33

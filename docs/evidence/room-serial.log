@@ -1,0 +1,13 @@
+2026-12-05T03:11:04.473+00:00 SAMPLE seq=5 sensor=DHT20 valid=1 temp=28.43 humidity=45.24 adc=112
+2026-12-05T03:11:09.473+00:00 SAMPLE seq=6 sensor=DHT20 valid=1 temp=28.43 humidity=45.34 adc=110
+2026-12-05T03:11:14.474+00:00 SAMPLE seq=7 sensor=DHT20 valid=1 temp=28.44 humidity=45.23 adc=107
+2026-12-05T03:11:19.473+00:00 SAMPLE seq=8 sensor=DHT20 valid=1 temp=28.43 humidity=45.09 adc=94
+2026-12-05T03:11:24.473+00:00 SAMPLE seq=9 sensor=DHT20 valid=1 temp=28.45 humidity=44.91 adc=77
+2026-12-05T03:11:29.473+00:00 SAMPLE seq=10 sensor=DHT20 valid=1 temp=28.44 humidity=44.67 adc=92
+2026-12-05T03:11:34.473+00:00 SAMPLE seq=11 sensor=DHT20 valid=1 temp=28.47 humidity=44.58 adc=70
+2026-12-05T03:11:39.474+00:00 SAMPLE seq=12 sensor=DHT20 valid=1 temp=28.45 humidity=44.61 adc=101
+2026-12-05T03:11:44.473+00:00 SAMPLE seq=13 sensor=DHT20 valid=1 temp=28.43 humidity=44.90 adc=99
+2026-12-05T03:11:49.475+00:00 SAMPLE seq=14 sensor=DHT20 valid=1 temp=28.47 humidity=45.42 adc=76
+2026-12-05T03:11:54.473+00:00 SAMPLE seq=15 sensor=DHT20 valid=1 temp=28.47 humidity=45.74 adc=104
+2026-12-05T03:11:59.473+00:00 SAMPLE seq=16 sensor=DHT20 valid=1 temp=28.46 humidity=46.27 adc=102
+2026-12-05T03:12:04.473+00:00 SAMPLE seq=17 sensor=DHT20 valid=1 temp=28.48 humidity=47.17 adc=101

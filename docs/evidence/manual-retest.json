@@ -1,0 +1,68 @@
+[
+  {
+    "method": "setMode",
+    "params": "MANUAL",
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": false,
+      "gatewayMs": 238.4
+    },
+    "hostMs": 248.3
+  },
+  {
+    "method": "setLed",
+    "params": true,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": true,
+      "gatewayMs": 256.9
+    },
+    "hostMs": 273.3
+  },
+  {
+    "method": "setLed",
+    "params": false,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": false,
+      "gatewayMs": 134.3
+    },
+    "hostMs": 147.0
+  },
+  {
+    "method": "setLed",
+    "params": true,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": true,
+      "gatewayMs": 155.3
+    },
+    "hostMs": 166.3
+  },
+  {
+    "method": "setLed",
+    "params": false,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": false,
+      "gatewayMs": 143.6
+    },
+    "hostMs": 158.7
+  },
+  {
+    "method": "setMode",
+    "params": "AUTO",
+    "result": {
+      "ok": true,
+      "mode": "AUTO",
+      "led": false,
+      "gatewayMs": 204.9
+    },
+    "hostMs": 220.6
+  }
+]

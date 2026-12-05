@@ -1,0 +1,28 @@
+{
+  "mean": {
+    "temperature": 26.573333333333334,
+    "humidity": 44.53,
+    "lightRaw": 3802.4666666666667
+  },
+  "scale": {
+    "temperature": 0.5,
+    "humidity": 1.0,
+    "lightRaw": 12.0
+  },
+  "threshold": 3.872222222222225,
+  "node": "room",
+  "splitCounts": {
+    "train": 30,
+    "validation": 20,
+    "test": 0
+  },
+  "evaluation": null,
+  "calibration": {
+    "thresholdPolicy": "max(3, normal validation 95th percentile)",
+    "condition": "user-confirmed fixed uncovered sensor; stable room lighting",
+    "firstSample": "2026-12-05T04:34:00.479+00:00",
+    "lastSample": "2026-12-05T04:38:10.572+00:00",
+    "sourceCsv": "20261205T043401Z-normal.csv"
+  },
+  "modelId": "normal-baseline-20261205T043401Z"
+}

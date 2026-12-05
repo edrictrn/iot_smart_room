@@ -1,0 +1,29 @@
+{
+  "mean": {
+    "temperature": 26.876666666666665,
+    "humidity": 43.766666666666666,
+    "lightRaw": 3603.633333333333
+  },
+  "scale": {
+    "temperature": 0.5,
+    "humidity": 1.0,
+    "lightRaw": 19.930021252533496
+  },
+  "threshold": 4.885427136927392,
+  "node": "room",
+  "splitCounts": {
+    "train": 30,
+    "validation": 20,
+    "test": 18
+  },
+  "evaluation": {
+    "TP": 9,
+    "TN": 9,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  }
+}

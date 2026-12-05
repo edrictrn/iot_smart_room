@@ -1,0 +1,19 @@
+2026-12-05T03:32:30.856+00:00 =457290
+2026-12-05T03:32:32.138+00:00 MOTION ready=1 active=0 deviceMs=459747
+2026-12-05T03:32:32.640+00:00 SAMPLE seq=88 sensor=DHT20 valid=1 temp=27.54 humidity=45.12 adc=3747
+2026-12-05T03:32:37.642+00:00 SAMPLE seq=89 sensor=DHT20 valid=1 temp=27.52 humidity=45.14 adc=3750
+2026-12-05T03:32:40.821+00:00 MOTION ready=1 active=1 deviceMs=468431
+2026-12-05T03:32:42.643+00:00 SAMPLE seq=90 sensor=DHT20 valid=1 temp=27.52 humidity=45.18 adc=3781
+2026-12-05T03:32:45.319+00:00 MOTION ready=1 active=0 deviceMs=472929
+2026-12-05T03:32:47.643+00:00 SAMPLE seq=91 sensor=DHT20 valid=1 temp=27.51 humidity=45.12 adc=3750
+2026-12-05T03:32:52.644+00:00 SAMPLE seq=92 sensor=DHT20 valid=1 temp=27.48 humidity=45.15 adc=3730
+2026-12-05T03:32:55.882+00:00 MOTION ready=1 active=1 deviceMs=483491
+2026-12-05T03:32:57.644+00:00 SAMPLE seq=93 sensor=DHT20 valid=1 temp=27.48 humidity=45.29 adc=3672
+2026-12-05T03:32:58.335+00:00 MOTION ready=1 active=0 deviceMs=485945
+2026-12-05T03:33:02.645+00:00 SAMPLE seq=94 sensor=DHT20 valid=1 temp=27.48 humidity=45.42 adc=3647
+2026-12-05T03:33:07.644+00:00 SAMPLE seq=95 sensor=DHT20 valid=1 temp=27.48 humidity=45.38 adc=3655
+2026-12-05T03:33:12.645+00:00 SAMPLE seq=96 sensor=DHT20 valid=1 temp=27.47 humidity=45.30 adc=3647
+2026-12-05T03:33:17.646+00:00 SAMPLE seq=97 sensor=DHT20 valid=1 temp=27.47 humidity=45.35 adc=3639
+2026-12-05T03:33:22.647+00:00 SAMPLE seq=98 sensor=DHT20 valid=1 temp=27.46 humidity=45.42 adc=3637
+2026-12-05T03:33:27.649+00:00 SAMPLE seq=99 sensor=DHT20 valid=1 temp=27.45 humidity=45.43 adc=3635
+2026-12-05T03:33:28.333+00:00 LED state=0 mode=AUTO

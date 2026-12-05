@@ -1,0 +1,42 @@
+[
+  {
+    "method": "setMode",
+    "params": "MANUAL",
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": true,
+      "gatewayMs": 201.2
+    }
+  },
+  {
+    "method": "setLed",
+    "params": true,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": true,
+      "gatewayMs": 88.4
+    }
+  },
+  {
+    "method": "setLed",
+    "params": false,
+    "result": {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": false,
+      "gatewayMs": 80.7
+    }
+  },
+  {
+    "method": "setMode",
+    "params": "AUTO",
+    "result": {
+      "ok": true,
+      "mode": "AUTO",
+      "led": true,
+      "gatewayMs": 44.2
+    }
+  }
+]

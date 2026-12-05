@@ -1,0 +1,47 @@
+{
+  "source": "physical board through actual gateway HTTP API",
+  "visualVerification": "User confirmed D13 turned on/off correctly in two MANUAL cycles on 5 Dec 2026. Four setLed HTTP ACKs and AUTO ACK timed out in that run; do not count those requests as successful ACKs.",
+  "records": [
+    {
+      "time": "2026-12-05T03:31:22.605+00:00",
+      "method": "setMode",
+      "params": "MANUAL",
+      "ack": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 151.4
+      }
+    },
+    {
+      "time": "2026-12-05T03:31:22.769+00:00",
+      "method": "setLed",
+      "params": true,
+      "error": "TimeoutError"
+    },
+    {
+      "time": "2026-12-05T03:31:29.800+00:00",
+      "method": "setLed",
+      "params": false,
+      "error": "TimeoutError"
+    },
+    {
+      "time": "2026-12-05T03:31:36.852+00:00",
+      "method": "setLed",
+      "params": true,
+      "error": "TimeoutError"
+    },
+    {
+      "time": "2026-12-05T03:31:43.972+00:00",
+      "method": "setLed",
+      "params": false,
+      "error": "TimeoutError"
+    },
+    {
+      "time": "2026-12-05T03:31:52.175+00:00",
+      "method": "setMode",
+      "params": "AUTO",
+      "error": "TimeoutError"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "time": "2026-12-05T03:43:50.036+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=214"
+  },
+  {
+    "time": "2026-12-05T03:43:45.811+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=213"
+  },
+  {
+    "time": "2026-12-05T03:43:41.572+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=212"
+  },
+  {
+    "time": "2026-12-05T03:43:37.355+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=212"
+  },
+  {
+    "time": "2026-12-05T03:43:35.116+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=210"
+  },
+  {
+    "time": "2026-12-05T03:43:27.584+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': False, 'error': 'TimeoutError', 'gatewayMs': 2178.3}"
+  },
+  {
+    "time": "2026-12-05T03:43:24.856+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=210"
+  },
+  {
+    "time": "2026-12-05T03:43:20.641+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=209"
+  },
+  {
+    "time": "2026-12-05T03:43:15.602+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': False, 'error': 'TimeoutError', 'gatewayMs': 2979.4}"
+  },
+  {
+    "time": "2026-12-05T03:43:10.391+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=207"
+  },
+  {
+    "time": "2026-12-05T03:43:06.064+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=206"
+  },
+  {
+    "time": "2026-12-05T03:43:01.462+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=205"
+  },
+  {
+    "time": "2026-12-05T03:43:01.124+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setMode {'ok': True, 'mode': 'MANUAL', 'led': True, 'gatewayMs': 556.7}"
+  },
+  {
+    "time": "2026-12-05T03:42:59.249+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=205"
+  },
+  {
+    "time": "2026-12-05T03:42:55.003+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=204"
+  },
+  {
+    "time": "2026-12-05T03:42:50.708+00:00",
+    "node": "room",
+    "kind": "cloud_telemetry",
+    "detail": "HTTP accepted online=True seq=203"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "title": "SmartRoom-room",
+  "version": "1.2.1",
+  "size": 1092144,
+  "sha256": "db5b461af9b2d3c25d3ca746e60e5c2913ee17dbf50ebd50d255ad79af5ab8c5",
+  "embeddedConfiguredSecrets": false,
+  "requiresProvisionedNvs": true
+}

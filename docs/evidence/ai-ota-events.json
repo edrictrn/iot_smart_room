@@ -1,0 +1,62 @@
+[
+  {
+    "time": "2026-12-05T04:09:35.551+00:00",
+    "node": "room",
+    "kind": "ai_state",
+    "detail": "anomaly=False score=1.172 threshold=4.885427136927392"
+  },
+  {
+    "time": "2026-12-05T04:10:05.675+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "IDLE {'current_fw_version': '1.2.0'}"
+  },
+  {
+    "time": "2026-12-05T04:13:37.891+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "DOWNLOADING {'fw_version': '1.2.1'}"
+  },
+  {
+    "time": "2026-12-05T04:13:39.007+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "VERIFIED {'fw_version': '1.2.1'}"
+  },
+  {
+    "time": "2026-12-05T04:13:47.297+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "UPDATING {'fw_version': '1.2.1'}"
+  },
+  {
+    "time": "2026-12-05T04:14:10.819+00:00",
+    "node": "room",
+    "kind": "ai_state",
+    "detail": "anomaly=True score=86.534 threshold=4.885427136927392"
+  },
+  {
+    "time": "2026-12-05T04:14:17.730+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "UPDATED {'current_fw_version': '1.2.1'}"
+  },
+  {
+    "time": "2026-12-05T04:14:56.296+00:00",
+    "node": "room",
+    "kind": "ai_state",
+    "detail": "anomaly=False score=1.153 threshold=4.885427136927392"
+  },
+  {
+    "time": "2026-12-05T04:16:03.311+00:00",
+    "node": "room",
+    "kind": "ai_state",
+    "detail": "anomaly=False score=2.933 threshold=4.885427136927392"
+  },
+  {
+    "time": "2026-12-05T04:16:33.590+00:00",
+    "node": "room",
+    "kind": "ota",
+    "detail": "UPDATED {'current_fw_version': '1.2.1'}"
+  }
+]

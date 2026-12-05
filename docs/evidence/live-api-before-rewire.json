@@ -1,0 +1,52 @@
+{
+  "source": "real LAN requests, no simulator",
+  "physicalLedVerified": false,
+  "records": [
+    {
+      "case": "YoloUNO state and DHT20",
+      "time": "2026-12-05T03:19:57.750+00:00",
+      "response": {
+        "live": true,
+        "lastSeen": "2026-12-05T03:19:58.650+00:00",
+        "temperature": 28.2,
+        "humidity": 46.1,
+        "lightRaw": 52,
+        "dhtValid": true,
+        "sampleSeq": 38,
+        "bootId": 1971753609,
+        "motion": false,
+        "pirReady": true,
+        "mode": "MANUAL",
+        "led": false,
+        "fwVersion": "1.0.0",
+        "actuator": true,
+        "sampled": true
+      },
+      "status": "PASS",
+      "hostDurationMs": 900.7
+    },
+    {
+      "case": "Gateway sees same board",
+      "time": "2026-12-05T03:19:58.651+00:00",
+      "response": {
+        "live": true,
+        "lastSeen": "2026-12-05T03:19:58.650+00:00",
+        "temperature": 28.2,
+        "humidity": 46.1,
+        "lightRaw": 52,
+        "dhtValid": true,
+        "sampleSeq": 38,
+        "bootId": 1971753609,
+        "motion": false,
+        "pirReady": true,
+        "mode": "MANUAL",
+        "led": false,
+        "fwVersion": "1.0.0",
+        "actuator": true,
+        "sampled": true
+      },
+      "status": "PASS",
+      "hostDurationMs": 39.7
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "nodeId": "room",
+  "temperature": 26.5,
+  "humidity": 46.6,
+  "lightRaw": 3621,
+  "sampled": true,
+  "dhtValid": true,
+  "sampleSeq": 33,
+  "bootId": 962242726,
+  "deviceMs": 161831,
+  "fwVersion": "1.2.1",
+  "actuator": true,
+  "motion": false,
+  "pirReady": true,
+  "mode": "AUTO",
+  "led": true
+}

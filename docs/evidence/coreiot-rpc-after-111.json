@@ -1,0 +1,62 @@
+[
+  {
+    "time": "2026-12-05T03:58:41.040+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setMode {'ok': True, 'mode': 'AUTO', 'led': True, 'gatewayMs': 148.6}"
+  },
+  {
+    "time": "2026-12-05T03:58:36.932+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': True, 'mode': 'MANUAL', 'led': False, 'gatewayMs': 108.5}"
+  },
+  {
+    "time": "2026-12-05T03:58:33.424+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': True, 'mode': 'MANUAL', 'led': True, 'gatewayMs': 44.0}"
+  },
+  {
+    "time": "2026-12-05T03:58:29.865+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': True, 'mode': 'MANUAL', 'led': False, 'gatewayMs': 130.2}"
+  },
+  {
+    "time": "2026-12-05T03:58:26.162+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setMode {'ok': True, 'mode': 'MANUAL', 'led': True, 'gatewayMs': 43.7}"
+  },
+  {
+    "time": "2026-12-05T03:46:34.232+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setMode {'ok': True, 'mode': 'MANUAL', 'led': True, 'gatewayMs': 59.0}"
+  },
+  {
+    "time": "2026-12-05T03:46:28.830+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': False, 'error': 'select_manual_first', 'gatewayMs': 153.8}"
+  },
+  {
+    "time": "2026-12-05T03:46:26.925+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': False, 'error': 'select_manual_first', 'gatewayMs': 65.9}"
+  },
+  {
+    "time": "2026-12-05T03:46:26.104+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setMode {'ok': True, 'mode': 'AUTO', 'led': True, 'gatewayMs': 175.2}"
+  },
+  {
+    "time": "2026-12-05T03:46:25.077+00:00",
+    "node": "room",
+    "kind": "coreiot_rpc",
+    "detail": "setLed {'ok': False, 'error': 'select_manual_first', 'gatewayMs': 82.2}"
+  }
+]

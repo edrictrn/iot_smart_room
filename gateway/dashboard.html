@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Room · Gateway</title>
+<style>
+:root{color-scheme:light;--ink:#142923;--muted:#456359;--line:#dce7e2;--bg:#f4f7f5;--focus:#186548}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}
+main{max-width:1050px;margin:auto;padding:32px 22px}h1{font-size:clamp(30px,5vw,50px);margin:0}
+h2{margin-top:0}header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+header p{margin:0;color:var(--muted)}a{color:var(--focus)}#nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin:24px 0}
+article,section.logs{background:white;padding:20px;border:1px solid var(--line);border-radius:14px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+button{background:var(--focus);color:white;border:0;border-radius:7px;padding:8px 12px;font:inherit;margin:2px}
+button:disabled{opacity:.48}#status{min-height:1.5em}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.scroll{overflow:auto}.offline{color:#9e3a24}
+</style></head>
+<body><main><header><div><h1>Smart Room</h1><p>PC Gateway</p></div><a href="/samples.csv">Tải dữ liệu cảm biến CSV</a></header>
+<div id="nodes"></div><p id="status" role="status"></p>
+<section class="logs"><h2>Nhật ký</h2><div class="scroll"><table>
+<thead><tr><th>Thời gian</th><th>Node</th><th>Sự kiện</th><th>Chi tiết</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</main>
+<script>
+const nodes = document.getElementById('nodes'), events = document.getElementById('events'), status = document.getElementById('status');
+const time = value => value ? new Date(value).toLocaleString('vi-VN') : 'Chưa nhận';
+let busy = false, reading = false;
+function element(tag,text){
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  return item;
+}
+async function command(node,method,params){
+  if (busy) return;
+  busy = true;
+  try {
+    const response = await fetch('/api/command',{method:'POST',headers:{'Content-Type':'application/json','X-Room-Command':'1'},
+      body:JSON.stringify({node,command:{method,params}})});
+    const result = await response.json();
+    status.textContent = result.ok ? 'ESP32 xác nhận sau '+result.gatewayMs+' ms' : 'Lệnh bị từ chối hoặc chưa được xác nhận ('+result.error+')';
+  } catch { status.textContent = 'Không nhận được phản hồi'; }
+  finally { busy = false; refresh(); }
+}
+function nodeCard(name, s){
+  const card = element('article'), title = element('h2',name), connection = element('p',s.live ? 'Đang kết nối' : 'Mất kết nối');
+  if (!s.live) connection.className = 'offline';
+  const rows = [['Cập nhật gần nhất',time(s.lastSeen)],
+    ['Nhiệt độ',s.live && s.dhtValid ? s.temperature+' °C' : '—'],
+    ['Độ ẩm',s.live && s.dhtValid ? s.humidity+' %RH' : '—'],
+    ['Ánh sáng',s.live && s.sampled ? s.lightRaw+' / 4095' : '—'],
+    ['Firmware',s.fwVersion ?? '—']];
+  if (s.anomalyScore !== undefined) rows.push(
+    ['AI môi trường',s.live && s.dhtValid ? (s.anomaly ? 'Bất thường' : 'Trong baseline') : '—'],
+    ['Điểm AI / ngưỡng',s.live && s.dhtValid ? s.anomalyScore.toFixed(2)+' / '+s.anomalyThreshold.toFixed(2) : '—']);
+  if (s.actuator) rows.push(['Chuyển động',!s.live ? '—' : !s.pirReady ? 'Đang ổn định' : s.motion ? 'Có' : 'Không'],
+   ['Chế độ',s.live ? s.mode : '—'], ['Đèn',s.live ? (s.led ? 'Bật' : 'Tắt') : '—']);
+  const list = element('dl');
+  for (const [key,value] of rows) list.append(element('dt',key),element('dd',value));
+  card.append(title,connection,list);
+  if (s.actuator) {
+    for (const [label,method,value] of [['AUTO','setMode','AUTO'],['MANUAL','setMode','MANUAL'],
+                                    ['Bật đèn','setLed',true],['Tắt đèn','setLed',false]]) {
+      const button = element('button',label);
+      button.disabled = !s.live || busy || (method === 'setLed' && s.mode !== 'MANUAL');
+      button.onclick = () => command(name,method,value);
+      card.append(button);
+    }
+  }
+  return card;
+}
+async function refresh(){
+  if (reading) return;
+  reading = true;
+  try {
+    const responses = await Promise.all(['/api/state','/api/events'].map(path => fetch(path,{cache:'no-store'})));
+    if (responses.some(r=>!r.ok)) throw Error();
+    const [states,history] = await Promise.all(responses.map(r=>r.json()));
+    nodes.replaceChildren(...Object.entries(states).map(([name,state])=>nodeCard(name,state)));
+    events.replaceChildren(...history.map(e=>{
+      const row=element('tr'); for (const value of [time(e.time),e.node,e.kind,e.detail]) row.append(element('td',value));
+      return row;
+    }));
+  } catch { status.textContent='Không kết nối được với gateway'; }
+  finally { reading = false; }
+}
+refresh(); setInterval(refresh,2000);
+</script></body></html>
