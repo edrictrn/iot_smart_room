@@ -153,6 +153,19 @@ class OfflineGateway(unittest.TestCase):
                 else:
                     update.assert_not_called()
 
+    def test_ota_title_aliases_use_assigned_title_and_reject_unknown(self):
+        self.gateway.nodes["room"].update(firmwareTitle="Update", firmwareTitleAliases=["SmartRoom-room", "Smart_Room Update"])
+        for title in ["Update", "SmartRoom-room", "Smart_Room Update", "other-device"]:
+            with self.subTest(title=title):
+                snapshot = {"room": {"live": True, "fwVersion": "1.3.1"}}
+                shared = {"shared": {"fw_title": title, "fw_version": "1.3.2", "fw_checksum": "a" * 64, "fw_checksum_algorithm": "SHA256"}}
+                with patch.object(self.gateway, "snapshots", return_value=snapshot), patch.object(self.gateway, "cloud", return_value=shared), patch.object(self.gateway, "ota_state"), patch.object(self.gateway, "install_update") as update, patch.object(self.gateway.stop, "is_set", side_effect=[False, True]), patch.object(self.gateway.stop, "wait"):
+                    self.gateway.ota_loop("room")
+                if title == "other-device":
+                    update.assert_not_called()
+                else:
+                    update.assert_called_once_with("room", title, "1.3.2", "a" * 64, "SHA256")
+
     def test_ota_sha256_before_lan_upload(self):
         image = bytes(range(200)) * 8
         digest = hashlib.sha256(image).hexdigest()

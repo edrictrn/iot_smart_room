@@ -295,14 +295,28 @@ void loop() {
             (unsigned long)sampleSeq, dhtValid, dhtValid ? temperature : NAN, dhtValid ? humidity : NAN, lightRaw);
     }
     updateRoomLcd(dhtValid, temperature, humidity, manualMode, led, pirReady, motion);
-    if (WiFi.isConnected()) {
-        static IPAddress previous;
-        if (WiFi.localIP() != previous) {
-            previous = WiFi.localIP();
-            Serial.printf("LAN http://%s\n", previous.toString().c_str());
+    // Repeat network status so opening Serial after boot still reveals the IP.
+    static uint32_t lastNetworkReport = 0;
+    static int previousWifiStatus = -1;
+    static IPAddress previousIp;
+    const int wifiStatus = WiFi.status();
+    const bool connected = wifiStatus == WL_CONNECTED;
+    const IPAddress currentIp = connected ? WiFi.localIP() : IPAddress();
+    if (wifiStatus != previousWifiStatus || currentIp != previousIp || now - lastNetworkReport >= 15000) {
+        lastNetworkReport = now;
+        previousWifiStatus = wifiStatus;
+        previousIp = currentIp;
+        if (connected) {
+            Serial.printf("LAN http://%s rssi=%d dBm\n", currentIp.toString().c_str(), WiFi.RSSI());
+        } else {
+            const char *state = wifiStatus == WL_NO_SSID_AVAIL ? "network_not_found" :
+                wifiStatus == WL_CONNECT_FAILED ? "connect_failed" :
+                wifiStatus == WL_CONNECTION_LOST ? "connection_lost" :
+                wifiStatus == WL_DISCONNECTED ? "disconnected" : "connecting";
+            Serial.printf("WIFI state=%s code=%d configured=%d\n", state, wifiStatus, wifiSsid.length() > 0);
         }
-        server.handleClient();
     }
+    if (connected) server.handleClient();
     if (rebootAt && static_cast<int32_t>(millis() - rebootAt) >= 0) ESP.restart();
     delay(2);
 }

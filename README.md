@@ -121,3 +121,7 @@ Module và giao thức: [OhStem 4 LED RGB WS2812](https://ohstem.vn/san-pham/mod
 Đã tích hợp Qwen3 0.6B chạy cục bộ bằng Ollama. Web Gateway có ô chat, nút micro tiếng Việt và tùy chọn đọc phản hồi. Đã kiểm tra LLM thật đọc số đo, bật/tắt 4 LED và chuyển AUTO với ACK/readback; người dùng thấy LED bật/tắt đúng. Giọng nói qua micro thật còn chờ xác nhận riêng. Hướng dẫn và giới hạn: [ASSISTANT.md](docs/ASSISTANT.md). Không cần thêm linh kiện hay nạp firmware cho tính năng này.
 
 Trợ lý có gói widget CoreIOT trong `coreiot/assistant-widget/`, dùng RPC `assistantChat`/`assistantStatus` tới SmartRoom-room. Chọn Target device đúng, nhập bundle vào Widgets library rồi thêm vào dashboard. Người dùng đang tự nhập; chưa đánh dấu đường dashboard trợ lý đạt trước khi thử.
+
+### Cấu hình OTA hiện tại — 07/12/2026
+
+Đã OTA thật lên 1.3.2 trên YoloUNO tại http://10.127.8.149. Gói đã gán trên CoreIOT có Title `Update`; cấu hình riêng gateway hiện dùng firmwareTitle=`Update` cho khớp. Gateway nhận Title chính `Update` và hai tên cũ `SmartRoom-room`, `Smart_Room Update` qua `firmwareTitleAliases`; tải binary bằng đúng Title được gán. Gói khác tên bị ghi log và bỏ qua. Phiên bản phải mới hơn bản đang chạy. Tên file binary không bắt buộc giống Title; phải kiểm tra đúng checksum. Xem STATUS.md để đối chiếu log UPDATED thật.

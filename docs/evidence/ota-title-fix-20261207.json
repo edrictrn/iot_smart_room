@@ -1,0 +1,1099 @@
+[
+  {
+    "time": 1796631233.198859,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 48.1,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631235.2060952,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 48.1,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631237.21503,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631239.222421,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631241.231254,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 50.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631243.241268,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 50.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631245.247426,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 50.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631247.2578702,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 50.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631249.264832,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 50.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631251.275893,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 49.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631253.287062,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 49.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631255.295208,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 49.2,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631257.3020139,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 49.1,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": []
+  },
+  {
+    "time": 1796631259.307869,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.5,
+      "humidity": 49.1,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631261.3156638,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631263.320339,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631265.32795,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631267.333291,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631269.3409019,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631271.348508,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631273.358376,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631275.366806,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631277.374432,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 47.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631279.383146,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 47.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631281.389297,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 47.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631283.3953018,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 47.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631285.4053628,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.1",
+      "bootId": 730420990,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 47.9,
+      "mode": "MANUAL",
+      "led": true
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631287.414169,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.6,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631289.423721,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.6,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631291.431505,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.8,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631293.4422028,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.4,
+      "humidity": 48.8,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631295.449575,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 48.9,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631297.456904,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 48.9,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631299.465769,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 49.1,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631301.4732,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 49.1,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631303.476854,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 49.1,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631305.483518,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 48.9,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  },
+  {
+    "time": 1796631307.4933639,
+    "state": {
+      "live": true,
+      "fwVersion": "1.3.2",
+      "bootId": 1921802263,
+      "dhtValid": true,
+      "temperature": 28.3,
+      "humidity": 48.9,
+      "mode": "AUTO",
+      "led": false
+    },
+    "otaEvents": [
+      {
+        "time": "2026-12-07T08:15:06.236+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATED {'current_fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:35.464+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "UPDATING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:20.632+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "VERIFIED {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.443+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "DOWNLOADING {'fw_version': '1.3.2'}"
+      },
+      {
+        "time": "2026-12-07T08:14:19.195+00:00",
+        "node": "room",
+        "kind": "ota",
+        "detail": "IDLE {'current_fw_version': '1.3.1'}"
+      }
+    ]
+  }
+]

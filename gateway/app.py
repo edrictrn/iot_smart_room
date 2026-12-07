@@ -408,23 +408,32 @@ class Gateway:
                     title = self.nodes[node].get("firmwareTitle", "")
                     attrs = self.cloud(node, "/attributes?sharedKeys=fw_title,fw_version,fw_checksum,fw_checksum_algorithm")
                     shared = (attrs or {}).get("shared", {})
-                    target_running = shared.get("fw_title") == title and shared.get("fw_version") == current
+                    assigned_title = shared.get("fw_title")
+                    aliases = self.nodes[node].get("firmwareTitleAliases", [])
+                    allowed_titles = {title} | {a for a in aliases if isinstance(a, str) and a}
+                    matching_title = bool(title and assigned_title in allowed_titles)
+                    report_title = assigned_title if matching_title else title
+                    target_running = matching_title and shared.get("fw_version") == current
                     if current != reported_version:
-                        self.cloud(node, "/attributes", {"current_fw_title": title, "current_fw_version": current})
-                        self.ota_state(node, "UPDATED" if target_running or (last_attempt and current == last_attempt[0]) else "IDLE",
+                        self.cloud(node, "/attributes", {"current_fw_title": report_title, "current_fw_version": current})
+                        self.ota_state(node, "UPDATED" if target_running or (last_attempt and current == last_attempt[1]) else "IDLE",
                                        current_fw_version=current)
                         reported_version = current
                     version, checksum = shared.get("fw_version"), shared.get("fw_checksum")
-                    matching_title = title and shared.get("fw_title") == title
+                    if assigned_title and not matching_title:
+                        ignored = (assigned_title, current, str(version))
+                        if ignored != last_ignored:
+                            self.event(node, "ota_assignment_ignored", f"title={assigned_title}: not in configured firmware titles")
+                            last_ignored = ignored
                     if matching_title and version != current and not newer_firmware_version(current, version):
                         ignored = (current, str(version))
                         if ignored != last_ignored:
                             self.event(node, "ota_assignment_ignored", f"current={current} target={version}: requires newer x.y.z version")
                             last_ignored = ignored
                     if (matching_title and newer_firmware_version(current, version)
-                            and (version, checksum) != last_attempt):
-                        self.install_update(node, title, version, checksum, shared.get("fw_checksum_algorithm"))
-                        last_attempt = (version, checksum)
+                            and (assigned_title, version, checksum) != last_attempt):
+                        self.install_update(node, assigned_title, version, checksum, shared.get("fw_checksum_algorithm"))
+                        last_attempt = (assigned_title, version, checksum)
             except ValueError as exc:
                 LOG.warning("%s OTA %s", node, exc)
             self.stop.wait(30)

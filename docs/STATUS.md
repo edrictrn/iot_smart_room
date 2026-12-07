@@ -58,3 +58,15 @@ Gateway otaEnabled=true, thêm kiểm tra chỉ cài bản x.y.z mới hơn phi�
 ## N01 LLM / N02 Voice
 
 Ollama và Qwen3 0.6B đã tải/chạy thật trên Mac. Trợ lý trên Gateway phân tích ý định tiếng Việt, lấy số đo thật, chỉ điều khiển 4 LED Yolo với ACK/readback. Thử thật 6/6 yêu cầu đạt, người dùng xác nhận LED bật/tắt. Ô chat kiểm tra trên trình duyệt đạt. Model nhỏ có giới hạn ngôn ngữ; có chặn phủ định/trích dẫn/hẹn giờ/relay. Đã thêm micro và đọc phản hồi, chưa xác nhận lời nói thật/âm thanh: N02 đang chờ kiểm tra. Xem ASSISTANT.md.
+
+## OTA thật trên board mới — 07/12/2026
+
+Gateway đã đổi room URL sang http://10.127.8.149. Gói cloud có Title `Update`, Version `1.3.2`; đã tải và xác minh SHA-256 khớp binary 1.3.2 đã build. Sửa cấu hình riêng firmwareTitle từ SmartRoom-room sang Update để khớp gói đang được gán. Lượt OTA thật ghi DOWNLOADING → VERIFIED → UPDATING → UPDATED; board đổi 1.3.1→1.3.2, bootId 1411465078→3464673194, DHT20 valid, về AUTO sau reboot. Cloud client attribute xác nhận current_fw_version=1.3.2. Bằng chứng: evidence/ota-new-board-20261207.json và evidence/ota-new-board-cloud-20261207.json. Các gói sau trên máy hiện tại phải có Title Update và phiên bản x.y.z mới hơn; không tự nạp lùi.
+
+## Chuẩn bị quay lại OTA — 07/12/2026
+
+Theo yêu cầu người dùng, đã nạp lại 1.3.1 bằng USB tại /dev/cu.usbmodem2101, flash hash verified; board bootId=730420990, DHT20 valid. Đồng bộ current_fw_version=1.3.1 và fw_state=IDLE lên CoreIOT theo số đo/API thật. Gateway vẫn chạy, otaEnabled=false tạm thời để giữ board ở 1.3.1; khi người dùng sẵn sàng quay mới bật OTA lại để gói Update 1.3.2 đã gán được cài. Bản 1.3.1 USB là build hiện tại có thêm log IP/Wi-Fi định kỳ, không phải minh chứng OTA hạ phiên bản.
+
+### OTA title alias fix — 07/12/2026 15:15
+
+Gateway nhận Update và hai tên gói cũ qua allowlist firmwareTitleAliases; dùng Title được gán để tải đúng payload, vẫn chặn downgrade và xác minh SHA-256. 11 offline + 4 integration tests pass. OTA thật: 1.3.1 bootId 730420990 → 1.3.2 bootId 1921802263; DHT20 hợp lệ, AUTO, cloud current_fw_version=1.3.2, log UPDATED lúc 15:15:06. Bằng chứng: docs/evidence/ota-title-fix-20261207.json và ota-title-fix-cloud-20261207.json. OTA tiếp tục bật.
