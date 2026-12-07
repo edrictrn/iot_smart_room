@@ -1,0 +1,14 @@
+2026-12-05T06:24:55.090+00:00 SAMPLE seq=12 sensor=DHT20 valid=1 temp=28.39 humidity=64.31 adc=2277
+2026-12-05T06:24:58.473+00:00 MOTION ready=1 active=0 deviceMs=60015
+2026-12-05T06:25:00.090+00:00 SAMPLE seq=13 sensor=DHT20 valid=1 temp=28.38 humidity=64.76 adc=2275
+2026-12-05T06:25:05.092+00:00 SAMPLE seq=14 sensor=DHT20 valid=1 temp=28.38 humidity=64.73 adc=2281
+2026-12-05T06:25:37.082+00:00 E (218) esp_core_dump_flash: No core dump partition found!
+2026-12-05T06:25:37.082+00:00 E (218) esp_core_dump_flash: No core dump partition found!
+2026-12-05T06:25:38.172+00:00 LCD detected=1 address=0x21
+2026-12-05T06:25:38.173+00:00 BOOT node=room fw=1.2.1 sensor=DHT20
+2026-12-05T06:25:38.184+00:00 CONFIG storedWifi=1 storedLan=1
+2026-12-05T06:25:38.700+00:00 SAMPLE seq=1 sensor=DHT20 valid=1 temp=28.35 humidity=64.58 adc=2301
+2026-12-05T06:25:40.359+00:00 LAN http://10.127.9.63
+2026-12-05T06:25:43.701+00:00 SAMPLE seq=2 sensor=DHT20 valid=1 temp=28.34 humidity=64.53 adc=2309
+2026-12-05T06:25:48.703+00:00 SAMPLE seq=3 sensor=DHT20 valid=1 temp=28.34 humidity=64.53 adc=2316
+2026-12-05T06:25:53.704+00:00 SAMPLE seq=4 sensor=DHT20 valid=1 temp=28.30 humidity=64.43 adc=2301

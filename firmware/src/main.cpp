@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Adafruit_NeoPixel.h>
 #include <WebServer.h>
 #include <WiFi.h>
 #include <Preferences.h>
@@ -16,9 +17,11 @@
 #include "config.example.h"
 #endif
 #include "page.h"
+#include "direct_relay.h"
 
 constexpr const char *nodeId = "room";
 WebServer server(80);
+Adafruit_NeoPixel roomPixels(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
 String wifiSsid, wifiPassword, lanPassword;
 
 // Provision once over USB. Secret-free OTA images reuse the board's NVS settings.
@@ -103,7 +106,9 @@ bool readDht20() {
 void setLed(bool value) {
     if (led == value) return;
     led = value;
-    digitalWrite(LED_PIN, led == LED_ACTIVE_HIGH ? HIGH : LOW);
+    DirectRelay::want(value);
+    roomPixels.fill(led ? roomPixels.Color(255, 255, 255) : 0);
+    roomPixels.show();
     Serial.printf("LED state=%d mode=%s\n", led, manualMode ? "MANUAL" : "AUTO");
 }
 
@@ -131,11 +136,13 @@ String stateJson() {
     snprintf(body, sizeof(body),
         "{\"nodeId\":\"%s\",\"temperature\":%s,\"humidity\":%s,\"lightRaw\":%d,"
         "\"sampled\":%s,\"dhtValid\":%s,\"sampleSeq\":%lu,\"bootId\":%lu,\"deviceMs\":%lu,\"fwVersion\":\"%s\","
-        "\"actuator\":%s,\"motion\":%s,\"pirReady\":%s,\"mode\":\"%s\",\"led\":%s}",
+        "\"actuator\":%s,\"motion\":%s,\"pirReady\":%s,\"mode\":\"%s\",\"led\":%s,\"ledPin\":%u}",
         nodeId, temp, rh, lightRaw, sampled ? "true" : "false", dhtValid ? "true" : "false",
         (unsigned long)sampleSeq, (unsigned long)bootId, (unsigned long)millis(), FW_VERSION, "true",
-        motion ? "true" : "false", pirReady ? "true" : "false", manualMode ? "MANUAL" : "AUTO", led ? "true" : "false");
-    return body;
+        motion ? "true" : "false", pirReady ? "true" : "false", manualMode ? "MANUAL" : "AUTO", led ? "true" : "false", unsigned(LED_PIN));
+    String result(body);
+    result.remove(result.length() - 1);
+    return result + ",\"ledType\":\"WS2812\",\"ledCount\":" + String(LED_COUNT) + "," + DirectRelay::json() + "}";
 }
 
 bool authorized() {
@@ -242,8 +249,11 @@ void setup() {
     Serial.setTxTimeoutMs(0);
     bootAt = millis();
     bootId = esp_random();
-    pinMode(LED_PIN, OUTPUT);
-    digitalWrite(LED_PIN, LED_ACTIVE_HIGH ? LOW : HIGH);
+    roomPixels.begin();
+    roomPixels.setBrightness(LED_BRIGHTNESS);
+    roomPixels.clear();
+    roomPixels.show();
+    Serial.printf("LIGHT driver=WS2812 pin=%u count=%u brightness=%u\n", LED_PIN, LED_COUNT, LED_BRIGHTNESS);
     pinMode(PIR_PIN, INPUT);
     Wire.begin(DHT20_SDA, DHT20_SCL, 100000);
     Wire.setTimeOut(100);
@@ -269,6 +279,7 @@ void setup() {
     }, uploadChunk);
     server.onNotFound([]() { reject(404, "not_found"); });
     server.begin();
+    DirectRelay::begin();
 }
 
 void loop() {

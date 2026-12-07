@@ -1,0 +1,13 @@
+2026-12-05T07:19:22.699+00:00 E (218) esp_core_dump_flash: No core dump partition found!
+2026-12-05T07:19:22.700+00:00 E (218) esp_core_dump_flash: No core dump partition found!
+2026-12-05T07:19:23.790+00:00 LCD detected=1 address=0x21
+2026-12-05T07:19:23.790+00:00 BOOT node=room fw=1.2.1 sensor=DHT20
+2026-12-05T07:19:23.791+00:00 CONFIG storedWifi=1 storedLan=1
+2026-12-05T07:19:24.216+00:00 DHT20 valid=0 error=no_response_at_0x38
+2026-12-05T07:19:24.217+00:00 SAMPLE seq=1 sensor=DHT20 valid=0 temp=nan humidity=nan adc=3639
+2026-12-05T07:19:25.981+00:00 LAN http://10.127.9.63
+2026-12-05T07:19:29.218+00:00 DHT20 valid=0 error=no_response_at_0x38
+2026-12-05T07:19:29.219+00:00 SAMPLE seq=2 sensor=DHT20 valid=0 temp=nan humidity=nan adc=3635
+2026-12-05T07:19:34.217+00:00 DHT20 valid=0 error=no_response_at_0x38
+2026-12-05T07:19:34.218+00:00 SAMPLE seq=3 sensor=DHT20 valid=0 temp=nan humidity=nan adc=3626
+2026-12-05T07:19:39.220+00:00 DHT20 valid=0 error=no_response_at_0x38

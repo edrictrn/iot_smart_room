@@ -1,0 +1,20 @@
+{
+  "userConfirmedLcdTextAfterReplug": true,
+  "state": {
+    "nodeId": "room",
+    "temperature": null,
+    "humidity": null,
+    "lightRaw": 3574,
+    "sampled": true,
+    "dhtValid": false,
+    "sampleSeq": 12,
+    "bootId": 2877034943,
+    "deviceMs": 60112,
+    "fwVersion": "1.2.1",
+    "actuator": true,
+    "motion": true,
+    "pirReady": true,
+    "mode": "AUTO",
+    "led": true
+  }
+}

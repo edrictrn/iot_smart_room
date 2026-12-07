@@ -1,0 +1,8 @@
+{
+  "reason": "User requested new training after replacing LDR module",
+  "normalConditionInstructionGiven": "Keep sensors fixed and uncovered during capture; do not warm DHT20",
+  "transport": "real YoloUNO LAN API via running Mac Gateway",
+  "sourceCsv": "20261205T073947Z-normal.csv",
+  "normalLabels": "calibration condition; no anomaly test labels collected",
+  "priorMetricsApplyToNewModel": false
+}

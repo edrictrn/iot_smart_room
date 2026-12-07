@@ -13,7 +13,7 @@ def main():
  config=root/'firmware/include/config.h'
  original=config.read_text()
  secrets=[]; safe=original
- for key in ('WIFI_SSID','WIFI_PASSWORD','LAN_PASSWORD'):
+ for key in ('WIFI_SSID','WIFI_PASSWORD','LAN_PASSWORD','DIRECT_RELAY_PASSWORD'):
   pattern=rf'(constexpr char {key}\[\] = )("(?:[^"\\]|\\.)*");'
   match=re.search(pattern,safe)
   if not match:raise ValueError('unexpected config declaration: '+key)

@@ -1,0 +1,161 @@
+{
+  "source": "real YoloUNO HTTP -> gateway polling -> real Tasmota OUT1 readback",
+  "userConfirmedRelayTerminalsEmpty": true,
+  "records": [
+    {
+      "desired": false,
+      "ack": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 44.0
+      },
+      "observedAfterMs": 2648.6,
+      "room": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:26.059+00:00",
+        "temperature": 28.4,
+        "humidity": 66.5,
+        "lightRaw": 2391,
+        "dhtValid": true,
+        "sampleSeq": 34,
+        "bootId": 641180970,
+        "motion": false,
+        "pirReady": true,
+        "mode": "MANUAL",
+        "led": false,
+        "fwVersion": "1.2.1",
+        "actuator": true,
+        "sampled": true,
+        "anomalyScore": 117.622,
+        "anomaly": true,
+        "anomalyThreshold": 3.872222222222225,
+        "anomalyModel": "normal-baseline-20261205T043401Z"
+      },
+      "relay": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:27.016+00:00",
+        "dhtValid": false,
+        "mode": "AUTO",
+        "led": false,
+        "fwVersion": "16.0.0.7(0df1e0d-tasmota32)",
+        "actuator": false,
+        "sampled": false,
+        "kind": "tasmotaRelay",
+        "relayStates": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "relayChannel": 1,
+        "relaySource": "room",
+        "sourceReady": true
+      }
+    },
+    {
+      "desired": true,
+      "ack": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "gatewayMs": 161.1
+      },
+      "observedAfterMs": 2238.3,
+      "room": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:28.219+00:00",
+        "temperature": 28.4,
+        "humidity": 66.5,
+        "lightRaw": 2391,
+        "dhtValid": true,
+        "sampleSeq": 34,
+        "bootId": 641180970,
+        "motion": false,
+        "pirReady": true,
+        "mode": "MANUAL",
+        "led": true,
+        "fwVersion": "1.2.1",
+        "actuator": true,
+        "sampled": true,
+        "anomalyScore": 117.622,
+        "anomaly": true,
+        "anomalyThreshold": 3.872222222222225,
+        "anomalyModel": "normal-baseline-20261205T043401Z"
+      },
+      "relay": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:29.495+00:00",
+        "dhtValid": false,
+        "mode": "AUTO",
+        "led": true,
+        "fwVersion": "16.0.0.7(0df1e0d-tasmota32)",
+        "actuator": false,
+        "sampled": false,
+        "kind": "tasmotaRelay",
+        "relayStates": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "relayChannel": 1,
+        "relaySource": "room",
+        "sourceReady": true
+      }
+    },
+    {
+      "desired": false,
+      "ack": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "gatewayMs": 86.0
+      },
+      "observedAfterMs": 2675.5,
+      "room": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:30.376+00:00",
+        "temperature": 28.4,
+        "humidity": 66.7,
+        "lightRaw": 2401,
+        "dhtValid": true,
+        "sampleSeq": 35,
+        "bootId": 641180970,
+        "motion": false,
+        "pirReady": true,
+        "mode": "MANUAL",
+        "led": false,
+        "fwVersion": "1.2.1",
+        "actuator": true,
+        "sampled": true,
+        "anomalyScore": 116.789,
+        "anomaly": true,
+        "anomalyThreshold": 3.872222222222225,
+        "anomalyModel": "normal-baseline-20261205T043401Z"
+      },
+      "relay": {
+        "live": true,
+        "lastSeen": "2026-12-05T06:28:31.857+00:00",
+        "dhtValid": false,
+        "mode": "AUTO",
+        "led": false,
+        "fwVersion": "16.0.0.7(0df1e0d-tasmota32)",
+        "actuator": false,
+        "sampled": false,
+        "kind": "tasmotaRelay",
+        "relayStates": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "relayChannel": 1,
+        "relaySource": "room",
+        "sourceReady": true
+      }
+    }
+  ],
+  "finalRoomMode": "AUTO",
+  "finalRelayMode": "AUTO/follow room"
+}

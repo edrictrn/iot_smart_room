@@ -1,0 +1,31 @@
+{
+  "reason": "User confirms USB-only and no physical click/LED witnessed. Official schematic separates USB-powered 5V logic from 5V-1 relay-coil supply. Await compatible DC input supply.",
+  "finalMode": "MANUAL",
+  "OUT1": false,
+  "results": [
+    {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": true,
+      "relayStates": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "gatewayMs": 121.2
+    },
+    {
+      "ok": true,
+      "mode": "MANUAL",
+      "led": false,
+      "relayStates": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "gatewayMs": 484.5
+    }
+  ]
+}

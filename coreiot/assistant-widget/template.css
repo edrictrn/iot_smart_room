@@ -1,0 +1,11 @@
+.smartroom-assistant{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:18px;color:#142923;font:15px/1.45 Roboto,Arial,sans-serif;background:#fff}
+.smartroom-assistant h3{font-size:21px;margin:0}.smartroom-assistant p{margin:0}
+.smartroom-assistant .assistant-connection,.smartroom-assistant small,.smartroom-assistant .assistant-note{color:#456359}
+.smartroom-assistant .assistant-messages{flex:1;min-height:70px;overflow:auto;border-top:1px solid #dce7e2}
+.smartroom-assistant .assistant-messages p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;padding:9px 12px;border-radius:6px;background:#f4f7f5}
+.smartroom-assistant .assistant-messages p.user{border-left:3px solid #186548}
+.smartroom-assistant textarea{box-sizing:border-box;display:block;width:100%;font:inherit;border:1px solid #c8d7cf;border-radius:6px;padding:8px;margin-top:4px;resize:vertical}
+.smartroom-assistant .assistant-buttons{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.smartroom-assistant button{font:inherit;border:0;border-radius:6px;background:#186548;color:white;padding:8px 12px;cursor:pointer}
+.smartroom-assistant button:disabled{opacity:.45;cursor:default}.smartroom-assistant small{font-size:12px}
+.smartroom-assistant .assistant-reconnect{background:#e6eee9;color:#185b45}

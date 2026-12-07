@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-05T07:22:36.753116+00:00",
+  "userConfirmedDht20MovedToI2C3": true,
+  "state": {
+    "nodeId": "room",
+    "temperature": null,
+    "humidity": null,
+    "lightRaw": 3597,
+    "sampled": true,
+    "dhtValid": false,
+    "sampleSeq": 39,
+    "bootId": 2877034943,
+    "deviceMs": 194008,
+    "fwVersion": "1.2.1",
+    "actuator": true,
+    "motion": false,
+    "pirReady": true,
+    "mode": "AUTO",
+    "led": true
+  }
+}

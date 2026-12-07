@@ -1,0 +1,8 @@
+2026-12-05T06:21:15.856+00:00 # sample source=SIM T=26.0C H=64.8% light=53% AI=1/79%
+2026-12-05T06:21:20.856+00:00 # Sink link state: NO LINK
+2026-12-05T06:21:20.856+00:00 # TinyML: stable (93%), inference=218 us
+2026-12-05T06:21:20.857+00:00 # sample source=SIM T=26.0C H=64.7% light=52% AI=1/93%
+2026-12-05T06:21:25.855+00:00 # Sink link state: NO LINK
+2026-12-05T06:21:25.856+00:00 # sample source=SIM T=26.0C H=64.6% light=52% AI=1/93%
+2026-12-05T06:21:30.855+00:00 # Sink link state: NO LINK
+2026-12-05T06:21:30.856+00:00 # sample source=SIM T=26.0C H=64.5% light=52% AI=1/93%

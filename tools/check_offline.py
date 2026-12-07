@@ -76,6 +76,28 @@ class OfflineGateway(unittest.TestCase):
         self.assertEqual(args[:2], ("room", "/rpc/7"))
         self.assertEqual(args[2]["mode"], "MANUAL")
 
+    def test_cloud_assistant_rpc_routes_to_real_assistant_and_replies(self):
+        rpc = {"id": 21, "method": "assistantChat", "params": {"message": "Bật đèn giúp tôi"}}
+        reply = {"ok": True, "reply": "Device confirmed", "actions": []}
+        with patch.object(self.gateway, "cloud", side_effect=[rpc, None]) as cloud, patch.object(
+                self.gateway.assistant, "ask", return_value=reply) as assistant, patch.object(
+                self.gateway, "send_command") as direct, patch.object(
+                self.gateway.stop, "is_set", side_effect=[False, True]):
+            self.gateway.rpc_loop("room")
+        assistant.assert_called_once_with("Bật đèn giúp tôi")
+        direct.assert_not_called()
+        self.assertEqual(cloud.call_args.args, ("room", "/rpc/21", reply))
+
+    def test_cloud_assistant_invalid_params_returns_error_without_actuation(self):
+        rpc = {"id": 22, "method": "assistantChat", "params": "bad"}
+        with patch.object(self.gateway, "cloud", side_effect=[rpc, None]) as cloud, patch.object(
+                self.gateway.assistant, "ask") as assistant, patch.object(
+                self.gateway.stop, "is_set", side_effect=[False, True]):
+            self.gateway.rpc_loop("room")
+        assistant.assert_not_called()
+        self.assertFalse(cloud.call_args.args[2]["ok"])
+        self.assertEqual(cloud.call_args.args[:2], ("room", "/rpc/22"))
+
     def test_ai_transition_and_invalid_sensor(self):
         self.gateway.config["modelNode"] = "room"
         self.gateway.model = {"mean": {"temperature": 27, "humidity": 45, "lightRaw": 3600},
@@ -108,6 +130,28 @@ class OfflineGateway(unittest.TestCase):
         self.assertTrue(payload["nodeOnline"])
         self.assertIn("temperature", payload)
         self.assertEqual(payload["fw_state"], "UPDATED")
+
+    def test_ota_loop_blocks_downgrade_but_accepts_new_release(self):
+        self.gateway.nodes["room"]["firmwareTitle"] = "SmartRoom-room"
+        for current, candidate, install in [
+            ("1.3.1", "1.2.1", False), ("1.3.1", "1.3.1", False),
+            ("1.3.1", "1.3.2", True), ("1.9.9", "1.10.0", True),
+            ("1.10.0", "1.9.9", False), ("1.3.1", "latest", False),
+            ("unknown", "1.3.2", False), ("1.3.1", None, False),
+        ]:
+            with self.subTest(current=current, candidate=candidate):
+                snapshot = {"room": {"live": True, "fwVersion": current}}
+                shared = {"shared": {"fw_title": "SmartRoom-room", "fw_version": candidate,
+                                     "fw_checksum": "a" * 64, "fw_checksum_algorithm": "SHA256"}}
+                with patch.object(self.gateway, "snapshots", return_value=snapshot), patch.object(
+                        self.gateway, "cloud", return_value=shared), patch.object(
+                        self.gateway, "ota_state"), patch.object(self.gateway, "install_update") as update, patch.object(
+                        self.gateway.stop, "is_set", side_effect=[False, True]), patch.object(self.gateway.stop, "wait"):
+                    self.gateway.ota_loop("room")
+                if install:
+                    update.assert_called_once_with("room", "SmartRoom-room", candidate, "a" * 64, "SHA256")
+                else:
+                    update.assert_not_called()
 
     def test_ota_sha256_before_lan_upload(self):
         image = bytes(range(200)) * 8

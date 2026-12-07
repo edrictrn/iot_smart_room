@@ -1,0 +1,79 @@
+{
+  "kind": "separate normal-only holdout; no anomaly recall or overall accuracy claimed",
+  "count": 12,
+  "falsePositives": 0,
+  "observations": [
+    {
+      "seq": 285,
+      "led": false,
+      "score": 0.2666666666666657,
+      "anomaly": false
+    },
+    {
+      "seq": 286,
+      "led": false,
+      "score": 0.919444444444442,
+      "anomaly": false
+    },
+    {
+      "seq": 287,
+      "led": false,
+      "score": 0.2666666666666657,
+      "anomaly": false
+    },
+    {
+      "seq": 288,
+      "led": false,
+      "score": 0.2666666666666657,
+      "anomaly": false
+    },
+    {
+      "seq": 289,
+      "led": false,
+      "score": 0.919444444444442,
+      "anomaly": false
+    },
+    {
+      "seq": 290,
+      "led": false,
+      "score": 0.7527777777777752,
+      "anomaly": false
+    },
+    {
+      "seq": 293,
+      "led": true,
+      "score": 1.0861111111111086,
+      "anomaly": false
+    },
+    {
+      "seq": 294,
+      "led": true,
+      "score": 0.5861111111111086,
+      "anomaly": false
+    },
+    {
+      "seq": 295,
+      "led": true,
+      "score": 1.0861111111111086,
+      "anomaly": false
+    },
+    {
+      "seq": 296,
+      "led": true,
+      "score": 0.3305555555555581,
+      "anomaly": false
+    },
+    {
+      "seq": 297,
+      "led": true,
+      "score": 1.0861111111111086,
+      "anomaly": false
+    },
+    {
+      "seq": 298,
+      "led": true,
+      "score": 0.7472222222222248,
+      "anomaly": false
+    }
+  ]
+}

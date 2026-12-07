@@ -32,3 +32,29 @@ Kiến trúc: một YoloUNO + Mac Python Gateway. Thiết bị cloud đang dùng
 3. Điền mã lớp, mã nhóm, thành viên/MSSV/email, phân công đúng thực tế, tỷ lệ tổng 100%.
 4. Điền link GitHub, video và dashboard; cấp quyền giảng viên nếu cần. Không tạo lịch sử đóng góp giả.
 5. Chốt bảng tự chấm theo bằng chứng. Xuất `[ClassCode]_[GroupCode]_IoTReport.pdf` sau khi điền thông tin nhóm.
+
+## Bổ sung node relay (phiên sau)
+
+Đã chuyển sang YoloUNO mới + ESP32-C3 Tasmota + Mac Gateway. YoloUNO mới đọc DHT20 thật; firmware mô phỏng trước khi nạp được lưu rõ nhãn riêng. Adapter OUT1 có ACK/readback và ba lượt đồng bộ D13 qua gateway đạt. Chưa xác nhận relay vật lý đóng/ngắt: người dùng chỉ cắm USB, chưa nghe/thấy OUT1 hoạt động; đang xác định nguồn DC 12V 2A và cực cổng DC 7–45V của board. Đầu ra hiện MANUAL/OFF. Hướng dẫn và bằng chứng: `RELAY_SETUP.md`; báo cáo Word/PDF chưa cập nhật theo yêu cầu làm sau của người dùng.
+
+## LED ngoài D3–D4, firmware 1.3.0
+
+Đã build room thành công và nạp qua OTA LAN vào YoloUNO mới. GPIO6 (D3) là đầu ra đèn, API báo ledPin=6, relayDirectEnabled=false. Hai chu kỳ MANUAL có ACK và readback đổi đúng; Serial ghi PIR lên 1 và LED state=1 mode=AUTO. Tuy nhiên người dùng xác nhận LED ngoài chưa sáng ở cả MANUAL lẫn AUTO: kiểm thử vật lý chưa đạt, đang chờ kiểm tra dây/giắc/module. Không coi ACK là bằng chứng LED đã sáng. Gateway OTA tự động tạm tắt để gói cloud 1.2.1 không ghi đè firmware mới; chưa cập nhật nhãn dashboard đang triển khai trên cloud. OUT1 để trống, không điều khiển trong phiên này.
+
+## Xác định lại module LED qua IMG_2339.JPG
+
+Module hiện tại là 4 LED RGB WS2812, không phải LED đơn trong ảnh trước. Bản 1.3.1 đã build room thành công, thêm Adafruit NeoPixel 1.15.6, điều khiển 4 pixel GRB/800kHz ở GPIO6, độ sáng 32/255, trắng khi bật và đen khi tắt. Các ghi nhận GPIO ACK nhưng module không sáng ở bản 1.3.0 vẫn là thất bại vật lý, không xóa hoặc đổi nhãn thành đạt. Đang nạp và chờ xác nhận ánh sáng thật trên module.
+
+Người dùng đã xác nhận “Cả 4 LED đã sáng” sau khi nạp 1.3.1. Serial báo `LIGHT driver=WS2812 pin=6 count=4 brightness=32`, LCD phát hiện 0x21, DHT20 valid=1 ~22.4°C/39.2%RH. API đọc lại đúng phiên bản/loại/số LED và hai chu kỳ MANUAL. AUTO đang kiểm tra riêng; chưa đánh dấu đạt trước khi có quan sát PIR/tự tắt.
+
+AUTO trên API thật đã ghi được chuyển động 0→1, LED 0→1, sau PIR xuống 0 đèn giữ sáng rồi về 0 sau khoảng 30 giây. Đã ghi thêm một chu kỳ PIR lên/xuống tiếp theo. Xác nhận nhìn trực tiếp AUTO của người dùng vẫn đang chờ; xác nhận nhìn trực tiếp cả 4 LED sáng ở MANUAL đã có. Firmware cuối để AUTO, OUT1 không tham gia.
+
+Người dùng xác nhận AUTO trên module RGB: “Bật rồi tự tắt đúng”. Cả MANUAL và AUTO của 4 LED RGB trên firmware 1.3.1 đã được kiểm tra thực tế.
+
+## Bật lại OTA tự động
+
+Gateway otaEnabled=true, thêm kiểm tra chỉ cài bản x.y.z mới hơn phiên bản đang chạy; không tự nạp lùi. Kiểm thử 8 offline + 4 integration đạt, gồm 8 trường hợp so sánh phiên bản. Tại lúc bật lại, CoreIOT còn gán 1.2.1 và Yolo đang chạy 1.3.1; gateway sẽ bỏ qua gói cũ. File gói 1.3.2 đã build riêng, chưa được gán trên cloud trong bước này.
+
+## N01 LLM / N02 Voice
+
+Ollama và Qwen3 0.6B đã tải/chạy thật trên Mac. Trợ lý trên Gateway phân tích ý định tiếng Việt, lấy số đo thật, chỉ điều khiển 4 LED Yolo với ACK/readback. Thử thật 6/6 yêu cầu đạt, người dùng xác nhận LED bật/tắt. Ô chat kiểm tra trên trình duyệt đạt. Model nhỏ có giới hạn ngôn ngữ; có chặn phủ định/trích dẫn/hẹn giờ/relay. Đã thêm micro và đọc phản hồi, chưa xác nhận lời nói thật/âm thanh: N02 đang chờ kiểm tra. Xem ASSISTANT.md.

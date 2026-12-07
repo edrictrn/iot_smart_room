@@ -1,0 +1,112 @@
+{
+  "mean": {
+    "temperature": 22.233333333333334,
+    "humidity": 39.14333333333333,
+    "lightRaw": 3755.9666666666667
+  },
+  "scale": {
+    "temperature": 0.5,
+    "humidity": 1.0,
+    "lightRaw": 12.0
+  },
+  "threshold": 3.0,
+  "node": "room",
+  "splitCounts": {
+    "train": 30,
+    "validation": 20,
+    "test": 0
+  },
+  "evaluation": null,
+  "calibration": {
+    "thresholdPolicy": "max(3, normal validation 95th percentile)",
+    "condition": "User confirmed final fixed position, uncovered LDR, stable room lights; RGB4 OFF and ON at brightness32",
+    "firstSample": "2026-12-05T08:28:36.244890+00:00",
+    "lastSample": "2026-12-05T08:34:10.311114+00:00",
+    "sourceCsv": "20261205T082822Z-normal.csv",
+    "normalLedStates": [
+      false,
+      true
+    ],
+    "discardedFreshSamplesPerPhase": 2
+  },
+  "modelId": "normal-rgb4-final-position-20261205T082822Z",
+  "normalHoldout": {
+    "kind": "separate normal-only holdout; no anomaly recall or overall accuracy claimed",
+    "count": 12,
+    "falsePositives": 0,
+    "observations": [
+      {
+        "seq": 285,
+        "led": false,
+        "score": 0.2666666666666657,
+        "anomaly": false
+      },
+      {
+        "seq": 286,
+        "led": false,
+        "score": 0.919444444444442,
+        "anomaly": false
+      },
+      {
+        "seq": 287,
+        "led": false,
+        "score": 0.2666666666666657,
+        "anomaly": false
+      },
+      {
+        "seq": 288,
+        "led": false,
+        "score": 0.2666666666666657,
+        "anomaly": false
+      },
+      {
+        "seq": 289,
+        "led": false,
+        "score": 0.919444444444442,
+        "anomaly": false
+      },
+      {
+        "seq": 290,
+        "led": false,
+        "score": 0.7527777777777752,
+        "anomaly": false
+      },
+      {
+        "seq": 293,
+        "led": true,
+        "score": 1.0861111111111086,
+        "anomaly": false
+      },
+      {
+        "seq": 294,
+        "led": true,
+        "score": 0.5861111111111086,
+        "anomaly": false
+      },
+      {
+        "seq": 295,
+        "led": true,
+        "score": 1.0861111111111086,
+        "anomaly": false
+      },
+      {
+        "seq": 296,
+        "led": true,
+        "score": 0.3305555555555581,
+        "anomaly": false
+      },
+      {
+        "seq": 297,
+        "led": true,
+        "score": 1.0861111111111086,
+        "anomaly": false
+      },
+      {
+        "seq": 298,
+        "led": true,
+        "score": 0.7472222222222248,
+        "anomaly": false
+      }
+    ]
+  }
+}

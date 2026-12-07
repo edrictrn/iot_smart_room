@@ -14,5 +14,10 @@
       "cloudToken": "",
       "firmwareTitle": "SmartRoom-room"
     }
+  },
+  "assistant": {
+    "enabled": false,
+    "baseUrl": "http://127.0.0.1:11434",
+    "model": "qwen3:0.6b"
   }
 }

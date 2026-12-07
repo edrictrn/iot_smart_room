@@ -1,6 +1,12 @@
 # AI Gateway và OTA - bằng chứng ngày 05/12/2026
 
-## Baseline đang dùng sau khi đổi điều kiện phòng
+## Hiệu chuẩn sau khi thay module LDR - 05/12/2026 14:44
+
+Model đang dùng đã đổi thành `normal-baseline-20261205T073947Z`, thu 50 mẫu thật qua Wi-Fi: 30 train + 20 validation, LDR mean 3799.033 ADC, temperature mean 23.433 °C, humidity mean 41.73 %RH, threshold 3.0. Phiên này áp dụng sau khi người dùng thay module LDR. Dữ liệu/model cũ được giữ riêng; chưa có test bất thường có nhãn cho model mới nên không chuyển chỉ số 18/18 của model đầu sang phiên này. Xem các file `evidence/ai-calibration/20261205T073947Z-*`.
+
+Hai board có thể dùng nguồn riêng và giao tiếp Wi-Fi. YoloUNO tự đọc cảm biến/LCD và xử lý AUTO cục bộ khi ở chế độ AUTO. AI, CoreIOT, OTA và việc chuyển lệnh giữa YoloUNO và Tasmota vẫn do Mac Gateway thực hiện. Khi Mac tắt/ngủ hoặc gateway dừng, chưa có luồng trực tiếp YoloUNO→Tasmota; relay không được bảo đảm tự tắt và có thể giữ trạng thái cuối. Gateway khởi động lại mặc định đặt chế độ điều khiển relay MANUAL, không tự gửi lệnh sửa trạng thái ngõ ra.
+
+## Baseline lịch sử trước khi thay module LDR
 
 Model đã được hiệu chuẩn lại tại vị trí cố định bằng 50 mẫu mới: 30 train + 20 validation, mã `normal-baseline-20261205T043401Z`, LDR train mean 3802.467 ADC, threshold 3.872222. Gateway và CoreIOT đã xác nhận model mới với anomaly=false khi ánh sáng ở baseline. Xem `ai/README.md` và `evidence/ai-calibration/` để chạy lại. Model mới chưa có đánh giá test có nhãn; các chỉ số 18/18 dưới đây thuộc phiên model cũ, không chuyển sang model mới.
 
@@ -41,3 +47,7 @@ Bằng chứng: `ota-before.json`, `ota-after.json`, `ai-ota-events.json`, `ota-
 ## Chạy lại OTA
 
 Giữ cùng GPIO và cấu hình provision. Build phiên bản mới bằng `python3 tools/build_ota_payload.py --version 1.2.2 --pio /đường/dẫn/pio --output /thư/mục/gói`. Trên CoreIOT, thêm firmware đúng title SmartRoom-room/version mới/profile Smart Room Node; dùng SHA-256 từ JSON bên cạnh binary, rồi gán cho device SmartRoom-room. Gateway cần `otaEnabled=true` và token đúng; kiểm tra UPDATED, fwVersion, bootId và số đo sau reboot. Không nạp gói secret-free lên board chưa provision NVS; phục hồi bằng USB với config.h riêng nếu cần.
+
+## Baseline vị trí cuối cùng, có module 4 RGB
+
+Model `normal-rgb4-final-position-20261205T082822Z`: 30 train (15 LED tắt, 15 bật), 20 validation (10 tắt, 10 bật), 12 normal holdout riêng (6 tắt, 6 bật). Thu thật từ YoloUNO, mẫu duy nhất theo bootId/sampleSeq, loại hai mẫu đầu sau mỗi lần chuyển LED. Giữ ngưỡng 3.0 theo chính sách max(3, percentile95 validation); 0/12 false positives trên holdout bình thường. Chưa đo recall với thiếu sáng/bất thường và không công bố accuracy tổng. Mean T=22.2333°C, RH=39.1433%, LDR=3755.9667 ADC; scale 0.5/1/12. Các lượt bị gián đoạn không thay model; 50 mẫu train/validation hợp lệ được giữ để tiếp tục 12 holdout.

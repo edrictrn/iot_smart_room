@@ -5,7 +5,7 @@
   "mobileHide": false,
   "mobileOrder": null,
   "configuration": {
-    "description": "One YoloUNO with DHT20, LCD, PIR and LDR; Mac Python Gateway. Select MANUAL before controlling LED D13. Latest values may be stale when the gateway/board is offline.",
+    "description": "One YoloUNO with DHT20, LCD, PIR and LDR; Mac Python Gateway. Select MANUAL before controlling LED D3-D4. Latest values may be stale when the gateway/board is offline.",
     "widgets": {
       "83e1b48d-2e5d-43e4-9b1e-6057d4f417ec": {
         "typeFullFqn": "system.cards.value_card",
@@ -1257,7 +1257,7 @@
             "layout": "right",
             "autoScale": true,
             "showLabel": true,
-            "label": "Đèn D13 (chỉ MANUAL)",
+            "label": "Đèn D3-D4 (chỉ MANUAL)",
             "labelFont": {
               "family": "Roboto",
               "size": 16,
@@ -1311,7 +1311,7 @@
             },
             "padding": ""
           },
-          "title": "Đèn D13 (chỉ MANUAL)",
+          "title": "Đèn D3-D4 (chỉ MANUAL)",
           "dropShadow": true,
           "enableFullscreen": false,
           "widgetStyle": {},

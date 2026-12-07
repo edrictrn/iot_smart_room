@@ -19,6 +19,16 @@ from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import uuid4
 
+try:
+    from .tasmota import TasmotaRelay
+except ImportError:
+    from tasmota import TasmotaRelay
+
+try:
+    from .assistant import SmartAssistant
+except ImportError:
+    from assistant import SmartAssistant
+
 ROOT = Path(__file__).resolve().parent
 FW_LIMIT = 0x1D0000
 RPC_WAIT_MS = 15000
@@ -74,13 +84,24 @@ def valid_command(command):
             method == "setLed" and type(params) is bool)
 
 
+def newer_firmware_version(current, candidate):
+    """Only install a strictly newer numeric x.y.z release automatically."""
+    def parse(value):
+        if not isinstance(value, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", value):
+            return None
+        return tuple(map(int, value.split(".")))
+    old, new = parse(current), parse(candidate)
+    return old is not None and new is not None and new > old
+
+
 def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 def safe_metrics(state):
     fields = ("temperature", "humidity", "lightRaw", "dhtValid", "sampleSeq", "bootId",
-              "motion", "pirReady", "mode", "led", "fwVersion", "actuator", "sampled")
+              "motion", "pirReady", "mode", "led", "fwVersion", "actuator", "sampled",
+              "ledPin", "kind", "relayStates", "relayChannel", "relaySource", "sourceReady")
     return {key: state[key] for key in fields if state.get(key) is not None}
 
 
@@ -90,10 +111,16 @@ class Gateway:
         self.nodes = config["nodes"]
         self.lock = threading.RLock()
         self.stop = threading.Event()
+        self.assistant = SmartAssistant(self, request)
         self.device_locks = {name: threading.RLock() for name in self.nodes}
         self.states = {name: {"live": False, "lastSeen": None} for name in self.nodes}
         self.last_seen = {}
         self.samples = {}
+        self.relays = {name: TasmotaRelay(name, cfg, lambda url: request(url, timeout=3))
+                       for name, cfg in self.nodes.items() if cfg.get("protocol") == "tasmota"}
+        for name, relay in self.relays.items():
+            if relay.config.get("sourceNode", "room") not in self.nodes:
+                raise ValueError("relay_source_not_configured")
         self.model = None
         if config.get("modelPath"):
             self.model = json.loads(Path(config["modelPath"]).read_text())
@@ -134,7 +161,13 @@ class Gateway:
 
     def read_node(self, node):
         with self.device_locks[node]:
-            state = self.lan(node, "/api/state")
+            if node in self.relays:
+                state = self.relays[node].read()
+                if self.relays[node].mode == "AUTO":
+                    state = self.sync_relay(node)
+                state["sourceReady"] = self.relay_source(node)[1]
+            else:
+                state = self.lan(node, "/api/state")
             self.update_state(node, state)
 
     def update_state(self, node, state):
@@ -161,17 +194,72 @@ class Gateway:
                                     (now_iso(), node, boot, seq, fields["temperature"],
                                      fields["humidity"], fields["lightRaw"]))
 
+    def relay_source(self, node):
+        source = self.relays[node].config.get("sourceNode", "room")
+        with self.lock:
+            state = dict(self.states[source])
+            age = time.monotonic() - self.last_seen.get(source, -math.inf)
+        ready = bool(state.get("live") and state.get("pirReady") and age < self.config["staleSeconds"])
+        return state, ready
+
+    def sync_relay(self, node):
+        relay = self.relays[node]
+        state, ready = self.relay_source(node)
+        desired = bool(ready and state.get("led"))
+        if relay.outputs[relay.channel-1] is not desired:
+            observed = relay.write(desired)
+            self.event(node, "relay_follow", f"OUT{relay.channel}={desired} sourceReady={ready}")
+        else:
+            observed = relay.state()
+        observed["sourceReady"] = ready
+        return observed
+
+    def relay_command(self, node, command):
+        if not isinstance(command, dict):
+            raise ValueError("invalid_command")
+        relay = self.relays[node]
+        relay.read()
+        method, params = command.get("method"), command.get("params")
+        if method == "setMode" and params in ("AUTO", "MANUAL"):
+            if params == "AUTO" and not self.relay_source(node)[1]:
+                raise ValueError("source_offline_or_pir_warming_up")
+            # Commit AUTO only after the first synchronized output is confirmed.
+            if params == "AUTO":
+                state = self.sync_relay(node)
+            else:
+                state = relay.state()
+            relay.mode = params
+            state["mode"] = params
+        elif method == "setRelay" and isinstance(params, dict):
+            if type(params.get("channel")) is not int or params["channel"] != relay.channel:
+                raise ValueError("relay_channel_not_configured")
+            if relay.mode != "MANUAL":
+                raise ValueError("select_manual_first")
+            state = relay.write(params.get("on"))
+        else:
+            raise ValueError("invalid_command")
+        state["sourceReady"] = self.relay_source(node)[1]
+        return state
+
     def send_command(self, node, command, source):
         start = time.monotonic()
         try:
-            if node not in self.nodes or not valid_command(command):
+            if node not in self.nodes:
                 raise ValueError("invalid_command")
             with self.device_locks[node]:
-                ack = self.lan(node, "/api/command", command, {"X-Room-Command": "1"})
-                if not isinstance(ack, dict) or ack.get("ok") is not True:
-                    raise ValueError("missing_device_ack")
-                self.update_state(node, ack.get("state"))
-            result = {"ok": True, "mode": ack["state"]["mode"], "led": ack["state"]["led"]}
+                if node in self.relays:
+                    state = self.relay_command(node, command)
+                else:
+                    if not valid_command(command):
+                        raise ValueError("invalid_command")
+                    ack = self.lan(node, "/api/command", command, {"X-Room-Command": "1"})
+                    if not isinstance(ack, dict) or ack.get("ok") is not True:
+                        raise ValueError("missing_device_ack")
+                    state = ack.get("state")
+                self.update_state(node, state)
+            result = {"ok": True, "mode": state["mode"], "led": state["led"]}
+            if node in self.relays:
+                result["relayStates"] = state["relayStates"]
         except (ValueError, KeyError) as exc:
             result = {"ok": False, "error": str(exc)}
         result["gatewayMs"] = round((time.monotonic() - start) * 1000, 1)
@@ -228,6 +316,14 @@ class Gateway:
             if state["live"]:
                 telemetry.update(safe_metrics(state))
                 telemetry.update(self.evaluate_model(node, state))
+            for relay_node, relay in self.relays.items():
+                if relay.config.get("sourceNode", "room") == node:
+                    observed = self.snapshots()[relay_node]
+                    telemetry["relayOnline"] = observed["live"]
+                    telemetry["relayMode"] = observed.get("mode", "MANUAL")
+                    telemetry["relayChannel"] = relay.channel
+                    if observed["live"] and observed.get("relayStates"):
+                        telemetry["relayOn"] = observed["relayStates"][relay.channel-1]
             try:
                 if telemetry != previous or time.monotonic() - published_at >= 10:
                     self.cloud(node, "/telemetry", telemetry)
@@ -253,7 +349,19 @@ class Gateway:
                 if method in RPC_BUTTONS:
                     forwarded, params = RPC_BUTTONS[method]
                     rpc = {"method": forwarded, "params": params}
-                if method == "getState":
+                if method in ("assistantChat", "assistantStatus"):
+                    try:
+                        if node != "room": raise ValueError("assistant_room_only")
+                        if method == "assistantStatus":
+                            result = {"ok": True, **self.assistant.status()}
+                        else:
+                            params = rpc.get("params")
+                            if not isinstance(params, dict): raise ValueError("invalid_assistant_params")
+                            result = self.assistant.ask(params.get("message"))
+                    except ValueError as exc:
+                        result = {"ok": False, "error": str(exc), "reply": "Trợ lý chưa xử lý được yêu cầu. Kiểm tra Gateway và Ollama trên Mac."}
+                    self.event(node, "assistant_cloud_rpc", method + " ok=" + str(result.get("ok")))
+                elif method == "getState":
                     state = self.snapshots()[node]
                     result = {"ok": state["live"], "mode": state.get("mode"), "led": state.get("led")}
                 else:
@@ -270,7 +378,7 @@ class Gateway:
             jobs.append((self.poll_loop, node))
             if cfg.get("cloudToken"):
                 jobs.extend(((self.publish_loop, node), (self.rpc_loop, node)))
-                if self.config.get("otaEnabled"):
+                if self.config.get("otaEnabled") and node not in self.relays:
                     jobs.append((self.ota_loop, node))
         threads = []
         for function, node in jobs:
@@ -291,6 +399,7 @@ class Gateway:
     def ota_loop(self, node):
         reported_version = None
         last_attempt = None
+        last_ignored = None
         while not self.stop.is_set():
             state = self.snapshots()[node]
             current = state.get("fwVersion")
@@ -306,7 +415,13 @@ class Gateway:
                                        current_fw_version=current)
                         reported_version = current
                     version, checksum = shared.get("fw_version"), shared.get("fw_checksum")
-                    if (title and shared.get("fw_title") == title and isinstance(version, str) and version != current
+                    matching_title = title and shared.get("fw_title") == title
+                    if matching_title and version != current and not newer_firmware_version(current, version):
+                        ignored = (current, str(version))
+                        if ignored != last_ignored:
+                            self.event(node, "ota_assignment_ignored", f"current={current} target={version}: requires newer x.y.z version")
+                            last_ignored = ignored
+                    if (matching_title and newer_firmware_version(current, version)
                             and (version, checksum) != last_attempt):
                         self.install_update(node, title, version, checksum, shared.get("fw_checksum_algorithm"))
                         last_attempt = (version, checksum)
@@ -359,6 +474,8 @@ class Handler(BaseHTTPRequestHandler):
         app = self.server.app
         if self.path == "/":
             return self.send_data(200, "text/html; charset=utf-8", (ROOT / "dashboard.html").read_bytes())
+        if self.path == "/api/assistant":
+            return self.send_data(200, "application/json", app.assistant.status())
         if self.path == "/api/state":
             return self.send_data(200, "application/json", app.snapshots())
         if self.path == "/api/events":
@@ -368,6 +485,19 @@ class Handler(BaseHTTPRequestHandler):
         return self.send_data(404, "application/json", {"error": "not_found"})
 
     def do_POST(self):
+        if self.path == "/api/assistant" and self.headers.get("X-Room-Command") == "1":
+            origin = self.headers.get("Origin")
+            if origin and origin != "http://" + self.headers.get("Host", ""):
+                return self.send_data(403, "application/json", {"ok": False, "error": "invalid_origin"})
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 1 <= length <= 16384: raise ValueError("invalid_length")
+                body = json.loads(self.rfile.read(length))
+                if not isinstance(body, dict): raise ValueError("invalid_message")
+                result = self.server.app.assistant.ask(body.get("message"), body.get("history"))
+                return self.send_data(200, "application/json", result)
+            except ValueError as exc:
+                return self.send_data(400, "application/json", {"ok": False, "error": str(exc)})
         if self.path != "/api/command" or self.headers.get("X-Room-Command") != "1":
             return self.send_data(404, "application/json", {"error": "not_found"})
         try:
@@ -394,8 +524,10 @@ def main():
     if not config["nodes"]:
         parser.error("configure at least one node")
     for node, cfg in config["nodes"].items():
-        if len(cfg["lanPassword"]) < 8 or urlsplit(cfg["url"]).scheme != "http":
-            parser.error(f"{node}: configure an HTTP LAN URL and an eight-character node password")
+        if urlsplit(cfg["url"]).scheme != "http":
+            parser.error(f"{node}: configure an HTTP LAN URL")
+        if cfg.get("protocol") != "tasmota" and len(cfg.get("lanPassword", "")) < 8:
+            parser.error(f"{node}: configure an eight-character node password")
     if any(cfg.get("cloudToken") for cfg in config["nodes"].values()) and urlsplit(config["coreiotUrl"]).scheme != "https":
         parser.error("cloud tokens require an HTTPS CoreIOT URL")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")

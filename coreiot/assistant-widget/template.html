@@ -1,0 +1,16 @@
+<div class="smartroom-assistant">
+  <h3>Trợ lý Smart Room</h3>
+  <p class="assistant-connection" role="status">Đang kết nối Gateway qua CoreIOT…</p>
+  <div class="assistant-messages" role="log" aria-live="polite"></div>
+  <label>Nói hoặc nhập yêu cầu
+    <textarea class="assistant-input" maxlength="1200" rows="2" placeholder="Bật đèn giúp tôi / Nhiệt độ phòng hiện tại bao nhiêu?"></textarea>
+  </label>
+  <div class="assistant-buttons">
+    <button type="button" class="assistant-mic">🎙 Micro</button>
+    <button type="button" class="assistant-send" disabled>Gửi</button>
+    <button type="button" class="assistant-reconnect">Kết nối lại</button>
+    <label><input type="checkbox" class="assistant-speak"> Đọc phản hồi</label>
+  </div>
+  <p class="assistant-note" role="status"></p>
+  <small>Kiểm tra lời nhận dạng rồi nhấn Gửi. Giữ Mac chạy Gateway và Ollama; nhận dạng giọng nói tùy trình duyệt và có thể cần Internet.</small>
+</div>

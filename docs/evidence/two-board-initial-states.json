@@ -1,0 +1,43 @@
+{
+  "room": {
+    "live": true,
+    "lastSeen": "2026-12-05T06:26:50.318+00:00",
+    "temperature": 28.2,
+    "humidity": 67.1,
+    "lightRaw": 2043,
+    "dhtValid": true,
+    "sampleSeq": 15,
+    "bootId": 641180970,
+    "motion": false,
+    "pirReady": true,
+    "mode": "AUTO",
+    "led": false,
+    "fwVersion": "1.2.1",
+    "actuator": true,
+    "sampled": true,
+    "anomalyScore": 146.622,
+    "anomaly": true,
+    "anomalyThreshold": 3.872222222222225,
+    "anomalyModel": "normal-baseline-20261205T043401Z"
+  },
+  "relay": {
+    "live": true,
+    "lastSeen": "2026-12-05T06:26:50.703+00:00",
+    "dhtValid": false,
+    "mode": "MANUAL",
+    "led": true,
+    "fwVersion": "16.0.0.7(0df1e0d-tasmota32)",
+    "actuator": false,
+    "sampled": false,
+    "kind": "tasmotaRelay",
+    "relayStates": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "relayChannel": 1,
+    "relaySource": "room",
+    "sourceReady": true
+  }
+}

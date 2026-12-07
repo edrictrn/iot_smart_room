@@ -11,7 +11,7 @@ Cắm YoloUNO bằng cáp USB truyền dữ liệu. Chạy `ls /dev/cu.*` trên 
 | DHT20 | Cổng đỏ I2C1: SDA → GPIO11, SCL → GPIO12, địa chỉ `0x38`, nguồn và GND theo giắc module |
 | LDR | Module cắm cổng analog A0-A1, tín hiệu A0 → GPIO1 |
 | PIR | Cổng digital D5-D6, tín hiệu D5 → GPIO8 |
-| Đèn phòng demo | LED D13 có sẵn trên YoloUNO → GPIO48 (RGB riêng ở GPIO45) |
+| Đèn phòng hiện tại | Module 4 LED RGB WS2812 cắm D3–D4, dữ liệu D3 → GPIO6; firmware 1.3.1 |
 | LCD1602 | I2C2, chung SDA11/SCL12 với DHT20; tự dò 0x21/0x27/0x3F |
 
 Xác nhận sơ đồ pin đúng phiên bản board và module trước khi cấp nguồn. Tên cổng in trên board có thể khác số GPIO. Với PIR, kiểm tra mức OUT tương thích 3,3 V và thời gian ổn định theo model. Cầu chia LDR dùng nguồn 3,3 V để giới hạn điện áp tại ADC, giá trị là ADC thô theo thang 0–4095.
@@ -105,3 +105,19 @@ Repository: https://github.com/edrictrn/iot_smart_room
 Wi-Fi/password/token, SQLite, file build và model runtime không nằm trong Git. Sau khi clone, tạo `firmware/include/config.h` từ `config.example.h` và `gateway/config.json` từ `config.example.json`, rồi điền cấu hình riêng. Chạy gateway từ thư mục gốc dự án. Với model, có thể dùng `ai/model.demo.json` để tham khảo phiên thử cũ; nên thu baseline tại vị trí quay bằng `python3 ai/calibrate.py` theo [hướng dẫn hiệu chuẩn](ai/README.md).
 
 Sau khi đổi ánh sáng/vị trí, model đang chạy đã được hiệu chuẩn lại với 30 mẫu train + 20 validation mới (mã `normal-baseline-20261205T043401Z`). Dữ liệu và model lịch sử nằm trong `docs/evidence/ai-calibration/`. Kết quả test 18/18 trước đó thuộc model cũ; chưa dùng làm kết quả đánh giá model mới. Chỉ clone/push mã nguồn không tự cấu hình Wi-Fi hay khởi động gateway trên máy khác. Các bản Word/PDF cũ được giữ cục bộ, chờ hoàn thiện báo cáo và thông tin nhóm.
+
+## 10. Node relay ESP32-C3 bổ sung
+
+Gateway hỗ trợ thêm YD-ESP32-C3-4IN4OUT chạy Tasmota bên cạnh YoloUNO, dùng mẫu `gateway/config.two-board.example.json`. Có MANUAL OUT1 hoặc Theo YoloUNO (đồng bộ theo D13/PIR), không cần nối GPIO giữa các board. Đã kiểm tra luồng phần mềm trên hai board thật; relay vật lý đang chờ cấp nguồn DC đúng ngõ/cực vì USB chỉ đang chạy phần logic. Xem [hướng dẫn và trạng thái kiểm chứng relay](docs/RELAY_SETUP.md). Phần một-board và bằng chứng trước đó là phiên ban đầu; board YoloUNO mới được nạp lại 1.2.1 bằng USB trong phiên tích hợp này, không tính lần nạp đó là OTA.
+
+### LED ngoài D3–D4 (phiên hiện tại)
+
+Ảnh module thực tế xác nhận loại 4 LED RGB WS2812. Firmware 1.3.1 dùng Adafruit NeoPixel để gửi dữ liệu 800 kHz tại D3/GPIO6: bật cả 4 LED màu trắng với độ sáng 32/255, tắt bằng cách gửi màu đen. Bản 1.3.0 trước đó dùng digitalWrite cho LED đơn nên không phù hợp module này; bằng chứng không sáng được giữ nguyên. PIR giữ D5–D6, LDR giữ A0–A1. MANUAL và AUTO vẫn dùng cùng lệnh `setMode`/`setLed`. OUT1 để trống, đường điều khiển trực tiếp relay trong firmware đang tắt. OTA tự động trên gateway đã bật lại, kèm kiểm tra chỉ nhận phiên bản x.y.z mới hơn phiên bản đang chạy. Gói cloud cũ hơn bị bỏ qua; gán SmartRoom-room 1.3.2 để nâng cấp. Các bằng chứng D13 ở phiên trước được giữ nguyên theo thời điểm đo.
+
+Module và giao thức: [OhStem 4 LED RGB WS2812](https://ohstem.vn/san-pham/module-4-led-rgb/). Không dùng cấp HIGH/LOW đơn thuần để điều khiển module RGB này.
+
+## 11. Trợ lý LLM và micro MacBook
+
+Đã tích hợp Qwen3 0.6B chạy cục bộ bằng Ollama. Web Gateway có ô chat, nút micro tiếng Việt và tùy chọn đọc phản hồi. Đã kiểm tra LLM thật đọc số đo, bật/tắt 4 LED và chuyển AUTO với ACK/readback; người dùng thấy LED bật/tắt đúng. Giọng nói qua micro thật còn chờ xác nhận riêng. Hướng dẫn và giới hạn: [ASSISTANT.md](docs/ASSISTANT.md). Không cần thêm linh kiện hay nạp firmware cho tính năng này.
+
+Trợ lý có gói widget CoreIOT trong `coreiot/assistant-widget/`, dùng RPC `assistantChat`/`assistantStatus` tới SmartRoom-room. Chọn Target device đúng, nhập bundle vào Widgets library rồi thêm vào dashboard. Người dùng đang tự nhập; chưa đánh dấu đường dashboard trợ lý đạt trước khi thử.

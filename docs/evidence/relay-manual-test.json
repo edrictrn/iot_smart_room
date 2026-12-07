@@ -1,0 +1,87 @@
+{
+  "initial": {
+    "live": true,
+    "lastSeen": "2026-12-05T06:27:25.412+00:00",
+    "dhtValid": false,
+    "mode": "MANUAL",
+    "led": true,
+    "fwVersion": "16.0.0.7(0df1e0d-tasmota32)",
+    "actuator": false,
+    "sampled": false,
+    "kind": "tasmotaRelay",
+    "relayStates": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "relayChannel": 1,
+    "relaySource": "room",
+    "sourceReady": false
+  },
+  "records": [
+    {
+      "time": "2026-12-05T06:27:25.677240+00:00",
+      "requested": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "relayStates": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "gatewayMs": 261.8
+      }
+    },
+    {
+      "time": "2026-12-05T06:27:29.125422+00:00",
+      "requested": true,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": true,
+        "relayStates": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "gatewayMs": 1446.8
+      }
+    },
+    {
+      "time": "2026-12-05T06:27:31.584267+00:00",
+      "requested": false,
+      "result": {
+        "ok": true,
+        "mode": "MANUAL",
+        "led": false,
+        "relayStates": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "gatewayMs": 453.6
+      }
+    }
+  ],
+  "restored": {
+    "ok": true,
+    "mode": "MANUAL",
+    "led": true,
+    "relayStates": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "gatewayMs": 315.4
+  },
+  "userConfirmedNoConnectedLoads": true,
+  "physicalClickOrLedWitness": "user did not see/hear OUT1; USB-only supply; physical relay pending DC power",
+  "source": "real Tasmota HTTP through Gateway adapter"
+}
